@@ -26,3 +26,12 @@ ctest --test-dir build --output-on-failure
 The root build creates the requested `code` executable from the first course
 test. The live problem 3027 accepts C++ header submissions, so submit
 `deque.hpp` using the repaired client with `--language cpp`.
+
+## Validation result
+
+- All 11 local tests passed in release and AddressSanitizer/UndefinedBehaviorSanitizer builds.
+- Submitted implementation commit: `e0cd2a4445c7b9646468145c13031301320d1df8`.
+- ACMOJ problem: 3027; submission: 879436; language: cpp.
+- Result: Accepted, 100/100, on the first submission.
+- Correctness: 60/60; complexity: 20/20; memory checks: 20/20.
+- Complexity test runtime: 948 ms (20,000 ms limit).
