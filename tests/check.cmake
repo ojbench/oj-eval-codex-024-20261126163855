@@ -1,0 +1,8 @@
+execute_process(COMMAND "${PROGRAM}" RESULT_VARIABLE result OUTPUT_VARIABLE actual)
+if(NOT result EQUAL 0)
+    message(FATAL_ERROR "Test exited with ${result}")
+endif()
+file(READ "${EXPECTED}" expected)
+if(NOT actual STREQUAL expected)
+    message(FATAL_ERROR "Output mismatch:\n${actual}\nExpected:\n${expected}")
+endif()

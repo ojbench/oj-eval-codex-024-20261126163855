@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.10)
+project(SJTUDeque LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+include(CTest)
+add_executable(code tests/data/one/code.cpp)
+target_include_directories(code PRIVATE . tests/data)
+if(BUILD_TESTING)
+    add_executable(exception_safety tests/exception_safety.cpp)
+    target_include_directories(exception_safety PRIVATE .)
+    target_compile_options(exception_safety PRIVATE -UNDEBUG)
+    add_test(NAME exception_safety COMMAND exception_safety)
+    foreach(case one one.memcheck two two.memcheck three three.memcheck four four.memcheck five six)
+        string(REPLACE "." "_" target "deque_${case}")
+        add_executable(${target} tests/data/${case}/code.cpp)
+        target_include_directories(${target} PRIVATE . tests/data)
+        add_test(NAME ${target} COMMAND ${CMAKE_COMMAND}
+            -DPROGRAM=$<TARGET_FILE:${target}>
+            -DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/tests/data/${case}/answer.txt
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/check.cmake)
+    endforeach()
+endif()
